@@ -1,0 +1,26 @@
+{
+  "skills": {
+    "copywriting": {
+      "commit": "90606af73c0848bc7d86e011a2e305c83961e0b3",
+      "computedHash": "2446a866518cae9503a96bb691c7233521bb99d0fc54b33a18d8bd8c4555609b",
+      "skillPath": "skills/copywriting/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "cro": {
+      "commit": "90606af73c0848bc7d86e011a2e305c83961e0b3",
+      "computedHash": "1a0bee77286904e873563a1e2a15a2a98a4f7a73c317aa2dae779bbe257fbe86",
+      "skillPath": "skills/cro/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "frontend-design": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

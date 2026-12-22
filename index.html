@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<!--
+  給工程師：
+  1. 表單送到下方 <form> 的 action，與官網「合作留資」是同一支 API。有指定顧問時 type=3，其餘 type=0。
+  2. 官網的 GTM 沒有放進來，請自行貼上。頁面會推送 cta_click 和 generate_lead 兩個 dataLayer 事件。
+  3. 上線後請把 og:image 改成完整網址，並補上 canonical。
+  4. 免費諮詢名額在瀏覽器端讀取官網顧問 API，只有當月名額才會顯示。顧問名單本身是靜態的，增減顧問時要改 HTML。
+-->
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>企業內訓與顧問諮詢｜夢想智賦</title>
+<meta name="description" content="夢想智賦有 27 位顧問，專長包括 AI 導入、政府補助、融資募資、行銷和智財，提供企業內訓、一對一諮詢和陪跑。">
+<meta property="og:title" content="把做過的人，請進你公司｜夢想智賦顧問服務">
+<meta property="og:description" content="27 位顧問，提供企業內訓、一對一諮詢和陪跑。">
+<meta property="og:image" content="images/course-ai-dashboard.jpg">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{--f:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;--blue:#1d3994;--sky:#38a1db;--pale:#ebf5fb;--ink:#1c1c1c;--soft:#50586b;--line:#d1d7e9;--red:#d9000f;--edge:max(20px,calc((100vw - 1180px)/2))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:66px;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);background:#fff;font:400 17px/1.75 var(--f);overflow-x:clip}
+img{display:block;max-width:100%}
+h1,h2,h3,p,ul,dl,dd,figure,fieldset{margin:0;padding:0}
+h1,h2,h3{line-height:1.3;text-wrap:balance}
+h2,.hero .sub,.hero .proof{word-break:keep-all;overflow-wrap:anywhere}
+h2{font-size:clamp(27px,3.3vw,40px);font-weight:900}
+h3{font-size:clamp(20px,2vw,24px);font-weight:700}
+a{color:var(--blue);text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.pad{padding-inline:var(--edge)}
+.lead{color:var(--soft);max-width:38em;margin-top:14px}
+.note{font-size:14px;line-height:1.6;color:var(--soft)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 28px;border:2px solid transparent;border-radius:99px;font:700 17px/1.3 var(--f);text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn svg{width:22px;height:22px;flex:none}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:#b0000c}
+.btn-line{border-color:currentColor;background:none;color:var(--blue)}.btn-line:hover{background:var(--pale)}
+.on-blue .btn-line{color:#fff}.on-blue .btn-line:hover{background:#ffffff1f}
+
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px;background:#fff;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:6px}
+.logo img:first-child{width:36px}.logo img:last-child{height:28px;width:auto}
+header .btn{min-height:44px;padding:6px 20px;font-size:16px}
+header div{display:flex;gap:10px}
+
+.hero{background:var(--blue);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:56px;align-items:center;padding-left:var(--edge);padding-block:52px 40px}
+.hero .kind{font-weight:500;color:#cfe6f6}
+.hero h1{font-size:clamp(38px,4.7vw,64px);font-weight:900;line-height:1.22;margin-top:10px}
+.hero h1 span{display:block;white-space:nowrap}
+.hero .sub{margin-top:20px;font-size:18px;max-width:27em}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero .proof{margin-top:26px;font-size:16px;color:#cfe6f6;max-width:36em}
+.hero .sub,.hero .proof,.lead,.what,.ways p,.people p{text-wrap:pretty}
+.hero .proof b{color:#fff}
+.hero figure img{width:100%;height:clamp(300px,39vw,540px);object-fit:cover;object-position:60% 60%;border-radius:999px 0 0 999px}
+.hero figcaption{margin:12px 20px 0 22%;font-size:14px;line-height:1.6;color:#cfe6f6}
+
+section{padding-block:92px}
+.train-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px}
+.courses{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;margin-top:52px}
+.courses article{display:flex;flex-direction:column}
+.courses .who{color:var(--soft);margin-top:6px}
+.courses .what{margin-top:22px}
+.courses .more{margin-top:auto;padding-top:20px}
+.margin{margin-top:24px;background:var(--pale);border-radius:28px;padding:28px 30px 26px}
+.margin p{font-weight:700}
+.margin dl{display:grid;gap:14px;margin-top:16px}
+.margin dt{font-size:16px}
+.margin dd{display:flex;align-items:center;gap:14px;font-size:30px;font-weight:900;line-height:1}
+.margin i{height:34px;border-radius:99px;background:var(--blue)}
+.margin .now i{background:var(--red)}
+.margin .now dd{color:var(--red)}
+.margin .note{font-weight:400;margin-top:16px}
+.rights{display:grid;margin-top:24px}
+.rights div{display:grid;grid-template-columns:minmax(0,1fr) 6em;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
+.rights div:first-child{padding-top:0}
+.rights dd{font-weight:700;color:var(--blue)}
+.rights.flip div{grid-template-columns:6em minmax(0,1fr)}.rights.flip dt{font-weight:700;color:var(--blue)}.rights.flip dd{font-weight:400;color:inherit}
+.courses figure{margin-top:26px}
+.courses figure img{width:100%;height:210px;object-fit:cover;object-position:50% 40%;border-radius:99px}
+.courses figcaption{margin-top:10px}
+.topics{margin-top:52px;padding-top:24px;border-top:1px solid var(--line)}
+
+.talk{padding-bottom:0}
+.talk-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:60px;align-items:center;padding-right:var(--edge)}
+.talk-top figure img{width:100%;height:clamp(280px,36vw,500px);object-fit:cover;object-position:62% 40%;border-radius:0 999px 999px 0}
+.talk-top figcaption{margin:12px 22% 0 var(--edge)}
+.ways{display:grid;gap:26px;margin-top:30px}
+.ways p{margin-top:6px}
+.ways .btn{margin-top:14px;min-height:46px;font-size:16px;padding:8px 22px}
+.teams{margin-top:64px;padding-bottom:92px}
+.teams table{width:100%;border-collapse:collapse;margin-top:18px;text-align:left}
+.teams th{font-size:15px;font-weight:500;color:var(--soft);padding:10px 24px 10px 0;border-bottom:2px solid var(--blue)}
+.teams td{padding:18px 24px 18px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.teams td:first-child{width:25%;font-weight:700}
+.teams td:nth-child(2){width:33%}
+
+.find{background:var(--pale)}
+.find-grid{display:grid;grid-template-columns:270px minmax(0,1fr);gap:56px;margin-top:40px;align-items:start}
+.pick{display:grid;gap:4px;position:sticky;top:96px}
+.pick button{display:flex;justify-content:space-between;gap:10px;min-height:52px;padding:10px 22px;border:0;border-radius:99px;background:none;color:var(--ink);font:500 18px/1.4 var(--f);text-align:left;cursor:pointer}
+.pick button:hover{background:#d5e9f6}
+.pick button[aria-pressed=true]{background:var(--blue);color:#fff;font-weight:700}
+.pick small{font-size:15px;font-weight:400}
+.people{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 40px}
+.people li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:20px;align-items:start}
+.people li[hidden]{display:none}
+.people img{width:96px;height:128px;object-fit:cover;border-radius:99px;background:#dfeaf5}
+.people p{font-size:16px;line-height:1.65;margin-top:2px}
+.people .free{display:inline-block;margin-top:6px;font-size:14px;font-weight:700;color:var(--red)}
+.people div>div{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-top:6px}
+.people button{min-height:44px;padding:0;border:0;background:none;color:var(--blue);font:700 16px var(--f);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.people a{font-size:15px;color:var(--soft);padding-block:8px}
+.unsure{margin-top:44px}
+
+.faq{display:grid;grid-template-columns:270px minmax(0,1fr);gap:56px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;gap:20px;align-items:center;min-height:64px;padding-block:14px;font-size:18px;font-weight:700;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:11px;height:11px;margin-right:6px;border:solid var(--blue);border-width:0 3px 3px 0;border-radius:2px;transform:rotate(45deg) translate(-3px,-3px)}
+.faq details[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
+.faq details p{padding-bottom:22px;max-width:40em}
+
+.ask{background:var(--blue);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:72px;align-items:start}
+.ask .lead{color:#e3eefa}
+.ask .next{margin-top:32px;font-size:20px}
+.ask ol{margin:10px 0 0;padding-left:1.3em}.ask li{padding:3px 0 3px 4px}
+.ask .side{margin-top:36px;padding-top:28px;border-top:1px solid #ffffff40}
+.ask .side p+a.btn{margin-top:14px}
+.ask .side .mail{margin-top:26px;font-size:16px}
+.ask .side .mail a{color:#fff}
+form,.done{background:#fff;color:var(--ink);border-radius:32px;padding:36px 38px}
+fieldset{border:0}
+legend,label.f{display:block;font-weight:700;font-size:16px;margin-bottom:8px;padding:0}
+label.f span{font-weight:400;color:var(--soft)}
+.kinds{display:flex;flex-wrap:wrap;gap:8px}
+.kinds input{position:absolute;opacity:0}
+.kinds label{display:grid;place-items:center;min-height:46px;padding:6px 20px;border:1.5px solid #a9b3cf;border-radius:99px;font-size:16px;cursor:pointer}
+.kinds input:checked+label{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.kinds input:focus-visible+label{outline:3px solid var(--sky);outline-offset:2px}
+.chosen{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding:6px 8px 6px 20px;border-radius:99px;background:var(--pale);font-size:16px}
+.chosen[hidden]{display:none}
+.chosen button{min-height:44px;padding:0 14px;border:0;background:none;color:var(--blue);font:500 15px var(--f);text-decoration:underline;cursor:pointer}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.row .wide{grid-column:1/-1}
+input.t,textarea{width:100%;min-height:50px;padding:11px 16px;border:1.5px solid #8a94b0;border-radius:14px;background:#fff;color:var(--ink);font:400 17px/1.5 var(--f)}
+textarea{min-height:132px;resize:vertical;display:block}
+input.t:focus,textarea:focus{outline:3px solid #38a1db80;outline-offset:0;border-color:var(--blue)}
+[aria-invalid=true]{border-color:var(--red)!important}
+.err{display:block;color:var(--red);font-size:15px;line-height:1.5;margin-top:6px}.err:empty{display:none}
+form .btn-red{width:100%;margin-top:24px;min-height:56px;font-size:18px}
+form .btn[disabled]{opacity:.65;cursor:default}
+form .note{margin-top:14px}
+#fail{margin-top:16px;font-size:16px}
+.done{min-height:300px}.done[hidden]{display:none}
+.done h3{font-size:28px;font-weight:900;color:var(--blue)}.done p{margin:12px 0 24px}
+
+.join{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;padding-block:56px}
+.join h2{font-size:clamp(22px,2.4vw,28px)}
+.join p{color:var(--soft);margin-top:6px}
+footer{padding-block:32px 40px;border-top:1px solid var(--line);font-size:15px;color:var(--soft);display:flex;flex-wrap:wrap;gap:6px 28px}
+footer a{color:inherit}
+.bar{display:none}
+
+@media(max-width:1000px){
+ .hero,.talk-top,.courses,.ask,.faq,.find-grid{grid-template-columns:minmax(0,1fr)}
+ .hero{padding-right:0;gap:32px;padding-block:36px 32px}.hero>div{padding-right:20px}
+ .hero figure{padding-left:20px;margin-left:-20px}
+ .hero figure img{height:clamp(220px,46vw,420px)}
+ .hero figcaption{margin-left:20px}
+ section{padding-block:64px}.talk{padding-bottom:0}
+ .courses{gap:56px}.courses .more{margin-top:0}
+ .talk-top{gap:32px;padding-right:0}.talk-top>div{padding-inline:20px}.talk-top figure{padding-right:20px}
+ .talk-top figure img{height:clamp(220px,46vw,420px)}.talk-top figcaption{margin:10px 0 0 20px}
+ .teams{margin-top:52px;padding-bottom:64px}
+ .find-grid,.faq{gap:32px}
+ .pick{position:static;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .pick button{background:#fff;font-size:16px;padding:8px 18px;align-items:center}
+ .ask{gap:0}.ask>div:first-child{display:contents}
+ .ask>div:last-child{order:1;margin-top:28px}.ask .next,.ask ol,.ask .side{order:2}
+}
+@media(max-width:640px){
+ body{font-size:16px}
+ header{height:60px}header .btn{display:none}
+ .hero h1{font-size:clamp(34px,10.6vw,46px)}.hero .sub{font-size:17px;margin-top:14px}
+ .acts{margin-top:22px}.acts .btn{flex:1 1 auto;padding-inline:20px}
+ .hero .proof{margin-top:18px;font-size:15px}
+ .margin{padding:24px 22px}
+ .courses figure img{height:170px}
+ .teams thead{display:none}.teams tr{display:block;padding:18px 0;border-bottom:1px solid var(--line)}
+ .teams td{display:block;width:auto!important;padding:0;border:0}.teams td+td{margin-top:8px}
+ .teams td+td::before{content:attr(data-l);display:block;font-size:14px;color:var(--soft)}
+ .people{grid-template-columns:minmax(0,1fr);gap:28px}
+ .people li{grid-template-columns:84px minmax(0,1fr);gap:18px}.people img{width:84px;height:112px}
+ .pick button{padding:8px 16px;border-radius:26px;word-break:keep-all}.pick button:last-child{grid-column:1/-1}.pick small{display:none}
+ form,.done{padding:26px 20px;border-radius:26px;margin-inline:-6px}
+ .row{grid-template-columns:minmax(0,1fr);gap:18px}
+ .kinds{display:grid;grid-template-columns:1fr 1fr}
+ footer{padding-bottom:110px}
+ .bar{display:flex;gap:10px;position:fixed;inset:auto 0 0;z-index:6;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);transition:transform .2s}
+ .bar.off{transform:translateY(110%);visibility:hidden}
+ .bar .btn{flex:1;min-height:48px;padding:6px 12px;font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="line" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 4 3.6 7.300 8.400 7.900.3.100.8.200.9.500.1.300.1.700 0 1l-.1.900c0 .3-.2 1 .9.600 1.100-.5 6-3.500 8.200-6C21.500 14.300 22 12.700 22 11c0-4.400-4.500-8-10-8Z"/></symbol></svg>
+
+<header class="pad">
+  <a class="logo" href="https://dreamrich.com.tw/" aria-label="夢想智賦首頁"><img src="images/logo.png" alt="" width="36" height="36"><img src="images/logo-title.png" alt="夢想智賦" width="100" height="28"></a>
+  <div>
+    <a class="btn btn-line" data-line data-cta="header_line" href="https://line.me/R/ti/p/@413nbxaj"><svg aria-hidden="true"><use href="#line"/></svg>用 LINE 問</a>
+    <a class="btn btn-red" data-cta="header_form" href="#form">填需求表</a>
+  </div>
+</header>
+
+<main>
+<div class="hero on-blue">
+  <div>
+    <p class="kind">企業內訓、顧問諮詢、陪跑</p>
+    <h1><span>把做過的人，</span><span>請進你公司</span></h1>
+    <p class="sub">27 位顧問各有本行：AI 導入、政府補助、融資、行銷、智財。可以到公司授課，也可以一對一談你手上的問題。</p>
+    <div class="acts">
+      <a class="btn btn-red" data-cta="hero_form" href="#form">填需求表</a>
+      <a class="btn btn-line" data-line data-cta="hero_line" href="https://line.me/R/ti/p/@413nbxaj"><svg aria-hidden="true"><use href="#line"/></svg>用 LINE 問</a>
+    </div>
+    <p class="proof">夢想智賦已輔導<b>超過 60 家企業</b>，協助取得<b>超過 1.2 億元</b>政府補助。</p>
+  </div>
+  <figure>
+    <img src="images/course-ai-dashboard.jpg" width="1400" height="903" alt="詹凱文顧問在設備展示廳授課，台下坐滿學員，兩側是鈑金加工機台" fetchpriority="high">
+    <figcaption>2026 年 9 月，詹凱文顧問在新武台中設備展示會講「AI 經營儀表板」。</figcaption>
+  </figure>
+</div>
+
+<section class="pad" id="training">
+  <div class="train-head">
+    <div>
+      <h2>企業內訓：最近兩堂課教了什麼</h2>
+      <p class="lead">內訓題目依公司需求訂製。先看顧問在 2026 年 9 月和 10 月講過的課，再決定你的團隊需要什麼。</p>
+    </div>
+    <a class="btn btn-red" data-cta="training_form" data-service="企業內訓" href="#form">詢問企業內訓</a>
+  </div>
+  <div class="courses">
+    <article>
+      <h3>AI 經營儀表板</h3>
+      <p class="who">詹凱文顧問，在新武台中設備展示會為鈑金業講了兩場</p>
+      <div class="margin">
+        <p>同一張訂單的毛利</p>
+        <dl>
+          <div><dt>報價時</dt><dd><i style="width:70%"></i>20%</dd></div>
+          <div class="now"><dt>做完後</dt><dd><i style="width:10.5%"></i>3%</dd></div>
+        </dl>
+        <p class="note">課堂使用的教學案例</p>
+      </div>
+      <p class="what">少掉的 17 個百分點花在哪裡？課程帶主管拿報價單、訂單、生產紀錄和請款資料來對，看是材料、工時還是重工。只有 Excel 也能開始。</p>
+      <dl class="rights flip">
+        <div><dt>訂單</dt><dd>在手訂單金額、前十大客戶占比</dd></div>
+        <div><dt>毛利</dt><dd>報價毛利和實際毛利的差距</dd></div>
+        <div><dt>交期</dt><dd>遲交件數、各機台平均延誤天數</dd></div>
+        <div><dt>客戶風險</dt><dd>付款天數變化、重工率</dd></div>
+      </dl>
+      <p class="more"><a href="https://dreamrich.com.tw/news/240">看這堂課的整理</a></p>
+    </article>
+    <article>
+      <h3>餐飲品牌的智慧財產權</h3>
+      <p class="who">吳豪恩顧問，經濟部商業發展署主辦的全通路餐飲課程</p>
+      <dl class="rights">
+        <div><dt>店名、LOGO、標語</dt><dd>商標</dd></div>
+        <div><dt>餐點照、文案、影片</dt><dd>著作權</dd></div>
+        <div><dt>配方、採購價格</dt><dd>營業秘密</dd></div>
+        <div><dt>餐盒結構、容器造型</dt><dd>專利</dd></div>
+      </dl>
+      <p class="what">學員練習的情境是把醬料交給第二家店：配方、成本表、操作手冊，哪一份該給誰看。</p>
+      <figure>
+        <img src="images/course-restaurant-ip.jpg" width="1000" height="555" loading="lazy" alt="四個人圍著會議桌，看著筆電討論">
+        <figcaption class="note">2026 年 10 月 22 日課堂，右二為吳豪恩顧問。</figcaption>
+      </figure>
+      <p class="more"><a href="https://dreamrich.com.tw/news/252">看這堂課的整理</a></p>
+    </article>
+  </div>
+  <p class="topics">顧問能講的題目還有 PMO 與專案管理、商業模式與募資簡報、品牌定位、電商營運、現金流診斷、政府補助申請。</p>
+</section>
+
+<section class="talk" id="consulting">
+  <div class="talk-top">
+    <figure>
+      <img src="images/coaching-startup.jpg" width="1200" height="758" loading="lazy" alt="劉正仁顧問站在白板前，和一位創業者討論">
+      <figcaption class="note">劉正仁顧問一對一陪跑新創團隊。</figcaption>
+    </figure>
+    <div>
+      <h2>問一個問題約諮詢，做一陣子找陪跑</h2>
+      <div class="ways">
+        <div>
+          <h3>顧問諮詢</h3>
+          <p>適合手上有一件事要決定的時候，例如哪個補助計畫適合你、商標先申請哪幾類、這筆貸款該不該借。</p>
+          <a class="btn btn-line" data-cta="consult_form" data-service="顧問諮詢" href="#form">詢問顧問諮詢</a>
+        </div>
+        <div>
+          <h3>陪跑</h3>
+          <p>同一位顧問和你談兩次以上。第一次排出先做哪件事，下一次檢查你帶回來的資料，再決定往哪走。</p>
+          <a class="btn btn-line" data-cta="coach_form" data-service="陪跑" href="#form">詢問陪跑</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="teams pad">
+    <h3>2026 年陪跑過的新創</h3>
+    <table>
+      <thead><tr><th scope="col">團隊</th><th scope="col">討論的問題</th><th scope="col">顧問的建議</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://dreamrich.com.tw/news/239">鈳洛數位</a></td><td data-l="討論的問題">自走車、影像辨識、無人保全都在做，先推哪個？</td><td data-l="顧問的建議">劉正仁：先看各產品的損益、現金流和交付成本，再決定優先投入哪一個。</td></tr>
+        <tr><td><a href="https://dreamrich.com.tw/news/242">做頭路 Zotolu</a></td><td data-l="討論的問題">哪些數字才代表工程照片管理工具真的有人用？</td><td data-l="顧問的建議">林鼎閔：別停在下載數，要追蹤建立專案、上傳照片和持續使用的人。</td></tr>
+        <tr><td><a href="https://dreamrich.com.tw/news/243">夥搭啦 HODALA</a></td><td data-l="討論的問題">品牌與創作者的媒合平台，訂閱費怎麼收？</td><td data-l="顧問的建議">林鼎閔：先訂出開始收費的條件，再找經常需要創作者的商家測試。</td></tr>
+      </tbody>
+    </table>
+    <p class="note" style="margin-top:14px">以上團隊來自新創導師陪跑輔導。</p>
+  </div>
+</section>
+
+<section class="find pad" id="consultants">
+  <h2>你想解決哪件事？</h2>
+  <p class="lead">選一個題目，看有哪些顧問可以談。</p>
+  <div class="find-grid">
+    <div class="pick" role="group" aria-label="依題目篩選顧問">
+      <button type="button" value="ai" aria-pressed="false">導入 AI 和自動化 <small>7 位</small></button>
+      <button type="button" value="gov" aria-pressed="false">申請政府補助 <small>5 位</small></button>
+      <button type="button" value="money" aria-pressed="false">融資、募資、現金流 <small>6 位</small></button>
+      <button type="button" value="sales" aria-pressed="false">品牌、行銷、業績 <small>6 位</small></button>
+      <button type="button" value="mgmt" aria-pressed="false">管理制度和策略 <small>8 位</small></button>
+      <button type="button" value="ip" aria-pressed="false">智財、產品、新事業 <small>6 位</small></button>
+      <button type="button" value="all" aria-pressed="true">看全部顧問 <small>27 位</small></button>
+    </div>
+    <div>
+      <ul class="people" aria-live="polite">
+        <li data-id="22" data-name="詹凱文" data-topics="ai" data-line="您好，我想找詹凱文顧問，了解 AI 轉型與數據應用。我想討論的是"><img src="images/consultants/22.jpg" width="96" height="128" loading="lazy" alt="詹凱文"><div><h3>詹凱文</h3><p>在製造業展場教 AI 經營儀表板，也曾在一年內建立 30 萬人的活躍社群。</p><div><button type="button" aria-label="找詹凱文顧問談">找這位談</button><a href="https://dreamrich.com.tw/consultants/22" aria-label="看詹凱文的完整介紹">完整介紹</a></div></div></li>
+        <li data-id="4" data-name="林鼎閔" data-topics="ai ip" data-line="您好，我想找林鼎閔顧問，了解企業 AI 導入。我想討論的是"><img src="images/consultants/4.jpg" width="96" height="128" loading="lazy" alt="林鼎閔"><div><h3>林鼎閔</h3><p>曾任矽谷系統架構師，先後創辦四家科技公司，協助企業做 AI 轉型。</p><div><button type="button" aria-label="找林鼎閔顧問談">找這位談</button><a href="https://dreamrich.com.tw/consultants/4" aria-label="看林鼎閔的完整介紹">完整介紹</a></div></div></li>
+        <li data-id="32" data-name="蘇浩榕" data-topics="ai" data-line="您好，我想找蘇浩榕顧問，了解 AI 落地與工作流自動化。我想討論的是"><img src="images/consultants/32.jpg" width="96" height="128" loading="lazy" alt="蘇浩榕"><div><h3>蘇浩榕</h3><p>疫情期間一週上線 LINE 防疫實聯工具，累計 220 萬用戶。</p><div><button type="button" aria-label="找蘇浩榕顧問談">找這位談</button><a href="https://dreamrich.com.tw/consultants/32" aria-label="看蘇浩榕的完整介紹">完整介紹</a></div></div></li>
+        <li data-id="9" data-name="雲志文" data-topics="ai" data-line="您好，我想找雲志文顧問，了解 AI 應用與流程自動化。我想討論的是"><img src="images/consultants/9.jpg" width="96" height="128" loading="lazy" alt="雲志文"><div><h3>雲志文</h3><p>艾貝比科技執行長，技術資歷超過 15 年，協助企業導入 AI 工具。</p><div><button type="button" aria-label="找雲志文顧問談">找這位談</button><a href="https://dreamrich.com.tw/consultants/9" aria-label="看雲志文的完整介紹">完整介紹</a></div></div></li>
+        <li data-id="34" data-name="江嘉峯" data-topics="ai mgmt" data-line="您好，我想找江嘉峯顧問，了解 PMO 建置與專案管理。我想討論的是"><img src="images/consultants/34.jpg" width="96" height="128" loading="lazy" alt="江嘉峯"><div><h3>江嘉峯</h3><p>30 年軟體業資歷，把 Jira、Confluence、n8n 和 AI 串成自動化流程。</p><div><button type="button" aria-label="找江嘉峯顧問談">找這位談</button><a href="https://dreamrich.com.tw/consultants/34" aria-label="看江嘉峯的完整介紹">完整介紹</a></div></div></li>
+        <li data-id="15" data-name="張哲維" data-topics="ai mgmt" data-line="您好，我想找張哲維顧問，了解 AI 工具導入與數位轉型。我想討論的是"><img src="images/consultants/15.jpg" width="96" height="128" loading="lazy" alt="張哲維"><div><h3>張哲維</h3><p>智聚科技執行長，有資工、經管與法律背景，協助 AI 專案落地。</p><div><button type="button" aria-label="找張哲維顧問談">找這位談</button><a href="https://dreamrich.com.tw/consultants/15" aria-label="看張哲維的完整介紹">完整介紹</a></div></div></li>
+        <li data-id="14" data-name="吳湞伊" data-topics="gov" data-line="您好，我想找吳湞伊顧問，了解 SBIR 等政府補助申請。我想討論的是"><img src="images/consultants/14.jpg" width="96" height="128" loading="lazy" alt="吳湞伊"><div><h3>吳湞伊</h3><p>超過 15 年政府專案經驗，協助數百家企業申請 SBIR、SIIR 等計畫。</p><div><button type="button" aria-label="找吳湞伊顧問談">找這位談</button><a href="https://dreamrich.com.tw/consultants/14" aria-label="看吳湞伊的完整介紹">完整介紹</a></div></div></li>
+        <li data-id="25" data-name="許順德" data-topics="gov" data-line="您好，我想找許順德顧問，了解政府補助申請與結案。我想討論的是"><img src="images/consultants/25.jpg" width="96" height="128" loading="lazy" alt="許順德"><div><h3>許順德</h3><p>輔導超過 500 家企業、商圈與在地組織，從挑計畫陪到結案。</p><div><button type="button" aria-label="找許順德顧問談">找這位談</button><a href="https://dreamrich.com.tw/consultants/25" aria-label="看許順德的完整介紹">完整介紹</a></div></div></li>
+        <li data-id="20" data-name="蔡秉翰" data-topics="gov money" data-line="您好，我想找蔡秉翰顧問，了解政府補助與募資規劃。我想討論的是"><img src="images/consultants/20.jpg" width="96" height="128" loading="lazy" alt="蔡秉翰"><div><h3>蔡秉翰</h3><p>協助上百家企業爭取數億元補助款並結案。</p><div><button type="button" aria-label="找蔡秉翰顧問談">找這位談</button><a href="https://dreamrich.com.tw/consultants/20" aria-label="看蔡秉翰的完整介紹">完整介紹</a></div></div></li>
+        <li data-id="21" data-name="許溥恩" data-topics="gov" data-line="您好，我想找許溥恩顧問，了解創新研發與地方創生補助。我想討論的是"><img src="images/consultants/21.jpg" width="96" height="128" loading="lazy" alt="許溥恩"><div><h3>許溥恩</h3><p>專做政府補助申請超過 5 年，熟悉中央和地方的計畫。</p><div><button type="button" aria-label="找許溥恩顧問談">找這位談</button><a href="https://dreamrich.com.tw/consultants/21" aria-label="看許溥恩的完整介紹">完整介紹</a></div></div></li>
+        <li data-id="3" data-name="劉正仁" data-topics="money gov" data-line="您好，我想找劉正仁顧問，了解設備投資與資金規劃。我想討論的是"><img src="images/consultants/3.jpg" width="96" height="128" loading="lazy" alt="劉正仁"><div><h3>劉正仁</h3><p>待過商業銀行和新創投資，協助企業申請貸款、補助和股權募資。</p><div><button type="button" aria-label="找劉正仁顧問談">找這位談</button><a href="https://dreamrich.com.tw/consultants/3" aria-label="看劉正仁的完整介紹">完整介紹</a></div></div></li>
+        <li data-id="28" data-name="邱吉爾" data-topics="money" data-line="您好，我想找邱吉爾顧問，了解現金流診斷與融資規劃。我想討論的是"><img src="images/consultants/28.jpg" width="96" height="128" loading="lazy" alt="邱吉爾"><div><h3>邱吉爾</h3><p>20 年金融資歷，2016 年起協助企業取得近 40 億元營運資金。</p><div><button type="button" aria-label="找邱吉爾顧問談">找這位談</button><a href="https://dreamrich.com.tw/consultants/28" aria-label="看邱吉爾的完整介紹">完整介紹</a></div></div></li>
+        <li data-id="8" data-name="林滄億" data-topics="money" data-line="您好，我想找林滄億顧問，了解企業貸款與應收帳款融資。我想討論的是"><img src="images/consultants/8.jpg" width="96" height="128" loading="lazy" alt="林滄億"><div><h3>林滄億</h3><p>從銀行徵授信做起，經手數百件融資案，創立 BZNK 必可。</p><div><button type="button" aria-label="找林滄億顧問談">找這位談</button><a href="https://dreamrich.com.tw/consultants/8" aria-label="看林滄億的完整介紹">完整介紹</a></div></div></li>
+        <li data-id="27" data-name="李志鵬" data-topics="money" data-line="您好，我想找李志鵬顧問，了解企業融資與資產配置。我想討論的是"><img src="images/consultants/27.jpg" width="96" height="128" loading="lazy" alt="李志鵬"><div><h3>李志鵬</h3><p>近 20 年企業金融經驗，服務過中大型與跨國企業。</p><div><button type="button" aria-label="找李志鵬顧問談">找這位談</button><a href="https://dreamrich.com.tw/consultants/27" aria-label="看李志鵬的完整介紹">完整介紹</a></div></div></li>
+        <li data-id="30" data-name="孫治華" data-topics="mgmt money" data-line="您好，我想找孫治華顧問，了解商業模式與募資簡報。我想討論的是"><img src="images/consultants/30.jpg" width="96" height="128" loading="lazy" alt="孫治華"><div><h3>孫治華</h3><p>策略思維商學院院長，教商業模式和募資簡報。</p><div><button type="button" aria-label="找孫治華顧問談">找這位談</button><a href="https://dreamrich.com.tw/consultants/30" aria-label="看孫治華的完整介紹">完整介紹</a></div></div></li>
+        <li data-id="7" data-name="陳美淑" data-topics="sales" data-line="您好，我想找陳美淑顧問，了解電商營運與數位行銷。我想討論的是"><img src="images/consultants/7.jpg" width="96" height="128" loading="lazy" alt="陳美淑"><div><h3>陳美淑</h3><p>電商與數位行銷超過 10 年，辦過 150 多場企業培訓與講座。</p><div><button type="button" aria-label="找陳美淑顧問談">找這位談</button><a href="https://dreamrich.com.tw/consultants/7" aria-label="看陳美淑的完整介紹">完整介紹</a></div></div></li>
+        <li data-id="26" data-name="蘭姵儀" data-topics="sales" data-line="您好，我想找蘭姵儀顧問，了解品牌定位與國際行銷。我想討論的是"><img src="images/consultants/26.jpg" width="96" height="128" loading="lazy" alt="蘭姵儀"><div><h3>蘭姵儀</h3><p>超過 15 年品牌設計與國際行銷經驗，曾任 3M Taiwan 業務主管。</p><div><button type="button" aria-label="找蘭姵儀顧問談">找這位談</button><a href="https://dreamrich.com.tw/consultants/26" aria-label="看蘭姵儀的完整介紹">完整介紹</a></div></div></li>
+        <li data-id="19" data-name="林尚能" data-topics="mgmt sales" data-line="您好，我想找林尚能顧問，了解企業經營與業務團隊管理。我想討論的是"><img src="images/consultants/19.jpg" width="96" height="128" loading="lazy" alt="林尚能"><div><h3>林尚能</h3><p>企業經營管理超過 25 年，累計服務超過 3 萬家企業客戶。</p><div><button type="button" aria-label="找林尚能顧問談">找這位談</button><a href="https://dreamrich.com.tw/consultants/19" aria-label="看林尚能的完整介紹">完整介紹</a></div></div></li>
+        <li data-id="31" data-name="郭茂銓" data-topics="sales" data-line="您好，我想找郭茂銓顧問，了解品牌與成果影片製作。我想討論的是"><img src="images/consultants/31.jpg" width="96" height="128" loading="lazy" alt="郭茂銓"><div><h3>郭茂銓</h3><p>電影背景的影像製作人，替品牌、公部門和基金會拍片。</p><div><button type="button" aria-label="找郭茂銓顧問談">找這位談</button><a href="https://dreamrich.com.tw/consultants/31" aria-label="看郭茂銓的完整介紹">完整介紹</a></div></div></li>
+        <li data-id="11" data-name="游子昂" data-topics="sales ip" data-line="您好，我想找游子昂顧問，了解食農品牌與 ESG 永續經營。我想討論的是"><img src="images/consultants/11.jpg" width="96" height="128" loading="lazy" alt="游子昂"><div><h3>游子昂</h3><p>格外農品執行長，餐飲行銷與食農教育超過 10 年。</p><div><button type="button" aria-label="找游子昂顧問談">找這位談</button><a href="https://dreamrich.com.tw/consultants/11" aria-label="看游子昂的完整介紹">完整介紹</a></div></div></li>
+        <li data-id="35" data-name="詹致中" data-topics="mgmt" data-line="您好，我想找詹致中顧問，了解組織整頓與營收成長。我想討論的是"><img src="images/consultants/35.jpg" width="96" height="128" loading="lazy" alt="詹致中"><div><h3>詹致中</h3><p>協助資本額億元的公司營收、利潤雙翻倍，顧問費主要來自成效分紅。</p><div><button type="button" aria-label="找詹致中顧問談">找這位談</button><a href="https://dreamrich.com.tw/consultants/35" aria-label="看詹致中的完整介紹">完整介紹</a></div></div></li>
+        <li data-id="33" data-name="吳祚旭" data-topics="mgmt sales" data-line="您好，我想找吳祚旭顧問，了解營運優化與海外市場拓展。我想討論的是"><img src="images/consultants/33.jpg" width="96" height="128" loading="lazy" alt="吳祚旭"><div><h3>吳祚旭</h3><p>超過 20 年經營管理經驗，待過百人中小企業和千人上市公司。</p><div><button type="button" aria-label="找吳祚旭顧問談">找這位談</button><a href="https://dreamrich.com.tw/consultants/33" aria-label="看吳祚旭的完整介紹">完整介紹</a></div></div></li>
+        <li data-id="29" data-name="古傑仁" data-topics="mgmt" data-line="您好，我想找古傑仁顧問，了解營運管理與數位轉型。我想討論的是"><img src="images/consultants/29.jpg" width="96" height="128" loading="lazy" alt="古傑仁"><div><h3>古傑仁</h3><p>曾任 IPO 公司協理，做過企業營運，也做過政府輔導。</p><div><button type="button" aria-label="找古傑仁顧問談">找這位談</button><a href="https://dreamrich.com.tw/consultants/29" aria-label="看古傑仁的完整介紹">完整介紹</a></div></div></li>
+        <li data-id="5" data-name="吳豪恩" data-topics="ip" data-line="您好，我想找吳豪恩顧問，了解智財布局與產品合規。我想討論的是"><img src="images/consultants/5.jpg" width="96" height="128" loading="lazy" alt="吳豪恩"><div><h3>吳豪恩</h3><p>德國慕尼黑智財法碩士，超過 7 年專利與智財法務經驗。</p><div><button type="button" aria-label="找吳豪恩顧問談">找這位談</button><a href="https://dreamrich.com.tw/consultants/5" aria-label="看吳豪恩的完整介紹">完整介紹</a></div></div></li>
+        <li data-id="24" data-name="盧仁傑" data-topics="ip mgmt" data-line="您好，我想找盧仁傑顧問，了解生醫新創與數位健康。我想討論的是"><img src="images/consultants/24.jpg" width="96" height="128" loading="lazy" alt="盧仁傑"><div><h3>盧仁傑</h3><p>生技醫療與新創超過 10 年，當過創業者和上市櫃生醫主管。</p><div><button type="button" aria-label="找盧仁傑顧問談">找這位談</button><a href="https://dreamrich.com.tw/consultants/24" aria-label="看盧仁傑的完整介紹">完整介紹</a></div></div></li>
+        <li data-id="23" data-name="吳曄暐" data-topics="ip" data-line="您好，我想找吳曄暐顧問，了解使用者體驗與服務設計。我想討論的是"><img src="images/consultants/23.jpg" width="96" height="128" loading="lazy" alt="吳曄暐"><div><h3>吳曄暐</h3><p>超過 10 年體驗設計經驗，用使用者研究改善產品和流程。</p><div><button type="button" aria-label="找吳曄暐顧問談">找這位談</button><a href="https://dreamrich.com.tw/consultants/23" aria-label="看吳曄暐的完整介紹">完整介紹</a></div></div></li>
+        <li data-id="13" data-name="程瀚平" data-topics="ip ai" data-line="您好，我想找程瀚平顧問，了解系統開發與數位轉型。我想討論的是"><img src="images/consultants/13.jpg" width="96" height="128" loading="lazy" alt="程瀚平"><div><h3>程瀚平</h3><p>創立美業平台 StyleMap 美配，把髮廊的管理和行銷自動化。</p><div><button type="button" aria-label="找程瀚平顧問談">找這位談</button><a href="https://dreamrich.com.tw/consultants/13" aria-label="看程瀚平的完整介紹">完整介紹</a></div></div></li>
+      </ul>
+      <p class="unsure">不確定該找誰？<a data-cta="unsure_form" data-service="還不確定" href="#form">填需求表</a>寫下你的狀況，我們幫你建議人選。</p>
+    </div>
+  </div>
+</section>
+
+<section class="faq pad" id="faq">
+  <h2>常見問題</h2>
+  <div>
+    <details open><summary>費用怎麼算？</summary><p>依需求訂製報價。請先告訴我們題目、對象和想要的時間，我們確認內容後再報價。目前有免費諮詢名額的顧問，名單上會標出當月剩餘名額。</p></details>
+    <details><summary>可以指定顧問嗎？</summary><p>可以。在顧問名單按「找這位談」，需求表就會帶入顧問姓名。</p></details>
+    <details><summary>諮詢和陪跑差在哪？</summary><p>諮詢針對一個問題談。陪跑是同一位顧問持續追蹤，每次都會回頭檢查你帶回來的資料，再決定下一步。</p></details>
+    <details><summary>談之前要準備什麼？</summary><p>準備三樣東西：一個具體問題、各產品的營收和成本數字、你目前的想法。</p></details>
+  </div>
+</section>
+
+<section class="ask on-blue pad" id="form">
+  <div>
+    <h2>填需求表</h2>
+    <p class="lead">寫下公司現況和想解決的問題，我們會儘快聯絡你，建議合適的顧問和做法。</p>
+    <h3 class="next">送出之後</h3>
+    <ol>
+      <li>我們看過需求，建議顧問和做法。</li>
+      <li>一起確認內容、時間和報價。</li>
+      <li>顧問到公司授課，或開始諮詢、陪跑。</li>
+    </ol>
+    <div class="side">
+      <p>想先聊聊，直接傳 LINE 給我們。</p>
+      <a class="btn btn-line" data-line data-cta="form_line" href="https://line.me/R/ti/p/@413nbxaj"><svg aria-hidden="true"><use href="#line"/></svg>用 LINE 問</a>
+      <p class="mail">Email：<a href="mailto:info.dreamrich@gmail.com">info.dreamrich@gmail.com</a></p>
+    </div>
+  </div>
+  <div>
+    <form id="lead" method="post" action="https://api.dreamrich.com.tw/api/v1/collaborationContact/store" novalidate>
+      <fieldset>
+        <legend>想了解哪一種？</legend>
+        <div class="kinds">
+          <input type="radio" name="service" id="s1" value="企業內訓" checked><label for="s1">企業內訓</label>
+          <input type="radio" name="service" id="s2" value="顧問諮詢"><label for="s2">顧問諮詢</label>
+          <input type="radio" name="service" id="s3" value="陪跑"><label for="s3">陪跑</label>
+          <input type="radio" name="service" id="s4" value="還不確定"><label for="s4">還不確定</label>
+        </div>
+      </fieldset>
+      <p class="chosen" id="chosen" hidden><span></span><button type="button">不指定</button></p>
+      <div class="row">
+        <div><label class="f" for="name">姓名</label><input class="t" id="name" name="name" autocomplete="name" required aria-describedby="e-name"><span class="err" id="e-name"></span></div>
+        <div><label class="f" for="unit">公司名稱</label><input class="t" id="unit" name="unit" autocomplete="organization" required aria-describedby="e-unit"><span class="err" id="e-unit"></span></div>
+        <div><label class="f" for="email">Email</label><input class="t" id="email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="e-email"><span class="err" id="e-email"></span></div>
+        <div><label class="f" for="phone">電話<span>（選填）</span></label><input class="t" id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="e-phone"><span class="err" id="e-phone"></span></div>
+        <div class="wide"><label class="f" for="content">想解決的問題</label><textarea id="content" name="content" required aria-describedby="e-content" placeholder="例如：業務和生管 20 人，想學會用 AI 整理報價單，希望 2 月上課"></textarea><span class="err" id="e-content"></span></div>
+      </div>
+      <button class="btn btn-red" type="submit">送出需求表</button>
+      <p class="err" id="fail" role="alert"></p>
+      <p class="note">個人資料的使用方式請見<a href="https://dreamrich.com.tw/terms">條款與政策</a>。</p>
+    </form>
+    <div class="done" id="done" tabindex="-1" hidden>
+      <h3>需求表已送出</h3>
+      <p>我們會儘快用你留下的 Email 或電話聯絡你。想補充資料或趕時間，可以直接傳 LINE。</p>
+      <a class="btn btn-line" style="color:var(--blue)" data-line data-cta="done_line" href="https://line.me/R/ti/p/@413nbxaj"><svg aria-hidden="true"><use href="#line"/></svg>用 LINE 問</a>
+    </div>
+  </div>
+</section>
+
+<div class="join pad">
+  <div>
+    <h2>還沒準備找顧問，可以先加入免費會員</h2>
+    <p>會員可以無限次查詢補助計畫，也能查核定清單、設定 Email 提醒。</p>
+  </div>
+  <a class="btn btn-line" data-cta="register" href="https://dreamrich.com.tw/register">免費註冊會員</a>
+</div>
+</main>
+
+<footer class="pad">
+  <span>© 夢想智賦股份有限公司</span><span>台北市松山區民生東路三段135號3樓</span><a href="https://dreamrich.com.tw/">夢想智賦官網</a><a href="https://dreamrich.com.tw/terms">條款與政策</a>
+</footer>
+
+<div class="bar">
+  <a class="btn btn-line" data-line data-cta="bar_line" href="https://line.me/R/ti/p/@413nbxaj"><svg aria-hidden="true"><use href="#line"/></svg>用 LINE 問</a>
+  <a class="btn btn-red" data-cta="bar_form" href="#form">填需求表</a>
+</div>
+
+<script>
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const form = $('#lead'), people = $$('.people li');
+const track = (event, data) => (window.dataLayer = window.dataLayer || []).push({ event, ...data });
+let consultant = null; // 目前指定的顧問 <li>
+
+// LINE：手機開聊天室並預填訊息，電腦維持加好友頁（有 QR Code）
+const setLine = text => {
+  if (!/iPhone|iPad|Android/i.test(navigator.userAgent)) return;
+  $$('[data-line]').forEach(a => a.href = 'https://line.me/R/oaMessage/%40413nbxaj/?' + encodeURIComponent(text));
+};
+const generalLine = '您好，我想了解企業內訓或顧問諮詢。我想討論的是';
+setLine(generalLine);
+
+// 依題目篩選顧問
+const show = topic => {
+  $$('.pick button').forEach(b => b.setAttribute('aria-pressed', b.value === topic));
+  people.forEach(li => li.hidden = topic !== 'all' && !li.dataset.topics.split(' ').includes(topic));
+};
+$$('.pick button').forEach(b => b.addEventListener('click', () => show(b.value)));
+show('ai');
+
+// 指定顧問
+const choose = li => {
+  consultant = li;
+  $('#chosen').hidden = !li;
+  if (li) $('#chosen span').textContent = '想找：' + li.dataset.name + '顧問';
+  setLine(li ? li.dataset.line : generalLine);
+};
+people.forEach(li => li.querySelector('button').addEventListener('click', () => {
+  choose(li);
+  track('cta_click', { cta: 'consultant_' + li.dataset.id });
+  location.hash = ''; location.hash = 'form';
+}));
+$('#chosen button').addEventListener('click', () => choose(null));
+
+$$('[data-cta]').forEach(a => a.addEventListener('click', () => {
+  track('cta_click', { cta: a.dataset.cta });
+  const r = a.dataset.service && form.querySelector(`[value="${a.dataset.service}"]`);
+  if (r) r.checked = true;
+}));
+
+// 欄位檢查
+const digits = v => v.replace(/[\s()-]/g, '').replace(/^\+886/, '0');
+const rules = {
+  name: v => v ? '' : '請填姓名',
+  unit: v => v ? '' : '請填公司名稱',
+  email: v => /^\S+@\S+\.\S+$/.test(v) ? '' : '請填正確的 Email，例如 name@company.com',
+  phone: v => !v || /^0\d{7,}$/.test(digits(v)) ? '' : '電話請從 0 開始填，例如 0912345678',
+  content: v => v ? '' : '請簡單寫下想解決的問題'
+};
+const check = id => {
+  const el = $('#' + id), msg = rules[id](el.value.trim());
+  $('#e-' + id).textContent = msg;
+  el.setAttribute('aria-invalid', !!msg);
+  return !msg;
+};
+Object.keys(rules).forEach(id => {
+  $('#' + id).addEventListener('blur', e => e.target.value && check(id));
+  $('#' + id).addEventListener('input', e => e.target.getAttribute('aria-invalid') === 'true' && check(id));
+});
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const bad = Object.keys(rules).filter(id => !check(id));
+  if (bad.length) return $('#' + bad[0]).focus();
+  const v = id => $('#' + id).value.trim(), btn = form.querySelector('[type=submit]');
+  const service = form.querySelector('[name=service]:checked').value;
+  btn.disabled = true; btn.textContent = '送出中'; $('#fail').textContent = '';
+  try {
+    const res = await fetch(form.action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        type: consultant ? 3 : 0,
+        consultantId: consultant ? +consultant.dataset.id : null,
+        name: v('name'), unit: v('unit'), email: v('email'), phone: digits(v('phone')),
+        expertiseDomain: '',
+        content: `【${service}】${v('content')}\n（來自顧問服務頁）`
+      })
+    });
+    const out = await res.json();
+    if (!res.ok || out.result === false) throw new Error(out.message || res.status);
+    track('generate_lead', { service });
+    form.hidden = true; $('#done').hidden = false; $('#done').focus();
+  } catch (err) {
+    console.error(err);
+    $('#fail').textContent = '沒有送出成功，你填的內容還在。請再按一次，或改用 LINE、Email 聯絡我們。';
+  } finally {
+    btn.disabled = false; btn.textContent = '送出需求表';
+  }
+});
+
+// 免費諮詢名額：官網把名額寫在顧問姓名裡，例如「劉正仁（12月免費諮詢剩3位）」
+fetch('https://api.dreamrich.com.tw/api/v1/consultant/getPaginate?page=1&limit=100').then(r => r.json()).then(({ data }) => {
+  const month = new Date().getMonth() + 1;
+  data.data.forEach(c => {
+    const m = c.name.match(/(\d+)月免費諮詢剩(\d+)位/), li = people.find(p => p.dataset.id == c.consultantId);
+    if (!li || !m || +m[1] !== month || !+m[2]) return;
+    const s = document.createElement('span');
+    s.className = 'free'; s.textContent = `${month} 月免費諮詢剩 ${m[2]} 位`;
+    li.querySelector('p').after(s);
+  });
+}).catch(() => {});
+
+// 手機底部按鈕：看到表單時收起來
+new IntersectionObserver(([x]) => $('.bar').classList.toggle('off', x.isIntersecting)).observe($('#form'));
+}
+</script>
+</body>
+</html>
