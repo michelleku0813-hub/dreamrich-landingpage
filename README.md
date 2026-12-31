@@ -13,7 +13,7 @@
 | `index.html` | 整個頁面，CSS 和 JavaScript 都寫在裡面，不需要建置 |
 | `gmail-form.gs` | 把需求表寄到 Gmail 的 Google Apps Script |
 | `images/` | 授課和陪跑照片、logo |
-| `images/consultants/` | 27 位顧問頭像，檔名是官網的顧問 ID |
+| `images/consultants/` | 顧問頭像，檔名是官網的顧問 ID。頁面只用到精選的幾位，其他留著之後新增用 |
 | `.claude/skills/` | 製作時用的 Claude Code skill：frontend-design、copywriting、cro |
 | `skills-lock.json` | 上面 3 個 skill 的來源和版本 |
 
@@ -33,7 +33,7 @@ python3 -m http.server 8000
 
 - **需求表**：寄到 Gmail，不會進官網後台。`<form>` 的 `action` 是一支 Google Apps Script，信會寄到部署它的 Google 帳號。改了 `gmail-form.gs` 之後，要貼回 script.google.com，再到「管理部署作業」發布新版本，網址才會維持不變。一般 Gmail 帳號一天約可寄 100 封。
 - **免費諮詢名額**：頁面開啟時讀取官網的顧問 API，只顯示當月名額。讀取失敗時不會顯示名額。
-- **顧問名單**：寫死在 HTML 裡。官網增減顧問時，要手動改 `index.html` 並補上頭像。
+- **顧問名單**：只放精選顧問，盡量一個專長一位，寫死在 `index.html`。新增時在對應的分組裡複製一個 `<li>`，改顧問 ID、姓名、專長、介紹和 LINE 預填訊息，需求表的選單會自動跟著更新。其他顧問寫好的介紹可以從 commit `985c7f4` 找回來。
 - **追蹤**：沒有放官網的 GTM，上線時請自行加上。頁面會推送 `cta_click` 和 `generate_lead` 兩個 dataLayer 事件。
 - **換網域**：請一起改 `canonical`、`og:url` 和 `og:image` 的網址。
 
