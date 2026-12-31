@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <!--
   給工程師：
-  1. 表單送到下方 <form> 的 action，與官網「合作留資」是同一支 API。有指定顧問時 type=3，其餘 type=0。
+  1. 表單送到下方 <form> 的 action，這是一支 Google Apps Script（原始碼在 gmail-form.gs），會把需求表寄到 Gmail，不會進官網後台。
   2. 官網的 GTM 沒有放進來，請自行貼上。頁面會推送 cta_click 和 generate_lead 兩個 dataLayer 事件。
-  3. 上線後請把 og:image 改成完整網址，並補上 canonical。
+  3. 換網域時，請一起改 canonical、og:url 和 og:image 的網址。
   4. 免費諮詢名額在瀏覽器端讀取官網顧問 API，只有當月名額才會顯示。顧問名單本身是靜態的，增減顧問時要改 HTML。
 -->
 <html lang="zh-Hant-TW">
@@ -14,7 +14,9 @@
 <meta name="description" content="夢想智賦有 27 位顧問，專長包括 AI 導入、政府補助、融資募資、行銷和智財，提供企業內訓、一對一諮詢和陪跑。">
 <meta property="og:title" content="把做過的人，請進你公司｜夢想智賦顧問服務">
 <meta property="og:description" content="27 位顧問，提供企業內訓、一對一諮詢和陪跑。">
-<meta property="og:image" content="images/course-ai-dashboard.jpg">
+<meta property="og:image" content="https://dreamrich-consulting.vercel.app/images/course-ai-dashboard.jpg">
+<meta property="og:url" content="https://dreamrich-consulting.vercel.app/">
+<link rel="canonical" href="https://dreamrich-consulting.vercel.app/">
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -398,7 +400,7 @@ footer a{color:inherit}
     </div>
   </div>
   <div>
-    <form id="lead" method="post" action="https://api.dreamrich.com.tw/api/v1/collaborationContact/store" novalidate>
+    <form id="lead" method="post" action="https://script.google.com/macros/s/AKfycbyfd610-Ml0wXx-NZBS9bkHUhPZqGtn5nlAh_ievdp6w1vHVLGuSWL4V8vV5DuB0Itz/exec" novalidate>
       <fieldset>
         <legend>想了解哪一種？</legend>
         <div class="kinds">
@@ -518,14 +520,10 @@ form.addEventListener('submit', async e => {
   btn.disabled = true; btn.textContent = '送出中'; $('#fail').textContent = '';
   try {
     const res = await fetch(form.action, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      method: 'POST', // 不要加 Content-Type: application/json，Apps Script 不支援 CORS 預檢，會送不出去
       body: JSON.stringify({
-        type: consultant ? 3 : 0,
-        consultantId: consultant ? +consultant.dataset.id : null,
-        name: v('name'), unit: v('unit'), email: v('email'), phone: digits(v('phone')),
-        expertiseDomain: '',
-        content: `【${service}】${v('content')}\n（來自顧問服務頁）`
+        service, consultant: consultant ? consultant.dataset.name : '',
+        name: v('name'), unit: v('unit'), email: v('email'), phone: digits(v('phone')), content: v('content')
       })
     });
     const out = await res.json();
