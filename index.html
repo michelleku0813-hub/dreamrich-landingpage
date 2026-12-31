@@ -155,6 +155,8 @@ textarea{min-height:132px;resize:vertical;display:block}
 input.t:focus,textarea:focus{outline:3px solid #38a1db80;outline-offset:0;border-color:var(--blue)}
 [aria-invalid=true]{border-color:var(--red)!important}
 .err{display:block;color:var(--red);font-size:15px;line-height:1.5;margin-top:6px}.err:empty{display:none}
+.typo{font-size:15px;line-height:1.5}
+.typo button{padding:10px 0;border:0;background:none;color:var(--blue);font:700 15px/1.5 var(--f);text-align:left;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere;cursor:pointer}
 form .btn-red{width:100%;margin-top:24px;min-height:56px;font-size:18px}
 form .btn[disabled]{opacity:.65;cursor:default}
 form .note{margin-top:14px}
@@ -414,7 +416,7 @@ footer a{color:inherit}
       <div class="row">
         <div><label class="f" for="name">姓名</label><input class="t" id="name" name="name" autocomplete="name" required aria-describedby="e-name"><span class="err" id="e-name"></span></div>
         <div><label class="f" for="unit">公司名稱</label><input class="t" id="unit" name="unit" autocomplete="organization" required aria-describedby="e-unit"><span class="err" id="e-unit"></span></div>
-        <div><label class="f" for="email">Email</label><input class="t" id="email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="e-email"><span class="err" id="e-email"></span></div>
+        <div><label class="f" for="email">Email</label><input class="t" id="email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="e-email"><span class="err" id="e-email"></span><p class="typo" id="typo" role="status"></p></div>
         <div><label class="f" for="phone">電話<span>（選填）</span></label><input class="t" id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="e-phone"><span class="err" id="e-phone"></span></div>
         <div class="wide"><label class="f" for="content">想解決的問題</label><textarea id="content" name="content" required aria-describedby="e-content" placeholder="例如：業務和生管 20 人，想學會用 AI 整理報價單，希望 2 月上課"></textarea><span class="err" id="e-content"></span></div>
       </div>
@@ -496,7 +498,7 @@ const digits = v => v.replace(/[\s()-]/g, '').replace(/^\+886/, '0');
 const rules = {
   name: v => v ? '' : '請填姓名',
   unit: v => v ? '' : '請填公司名稱',
-  email: v => /^\S+@\S+\.\S+$/.test(v) ? '' : '請填正確的 Email，例如 name@company.com',
+  email: v => /^[\w!#$%&'*+/=?^`{|}~-]+(\.[\w!#$%&'*+/=?^`{|}~-]+)*@([a-z\d-]+\.)+[a-z]{2,}$/i.test(v) ? '' : '請填一個正確的 Email，例如 name@company.com',
   phone: v => !v || /^0\d{7,}$/.test(digits(v)) ? '' : '電話請從 0 開始填，例如 0912345678',
   content: v => v ? '' : '請簡單寫下想解決的問題'
 };
@@ -509,6 +511,33 @@ const check = id => {
 Object.keys(rules).forEach(id => {
   $('#' + id).addEventListener('blur', e => e.target.value && check(id));
   $('#' + id).addEventListener('input', e => e.target.getAttribute('aria-invalid') === 'true' && check(id));
+});
+
+// Email 打錯字提醒：網域和常見信箱只差一個字（多打、少打、打錯、前後顛倒）時，建議正確寫法。只提醒，不擋送出
+const mails = ['gmail.com', 'hotmail.com', 'outlook.com', 'yahoo.com.tw', 'yahoo.com', 'icloud.com'];
+const realMails = [...mails, 'mail.com', 'email.com', 'ymail.com']; // 後面三個是真的信箱，只是很像 gmail.com
+const near = (a, b) => {
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  const rest = (x, y) => a.slice(i + x) === b.slice(i + y);
+  return rest(1, 0) || rest(0, 1) || rest(1, 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && rest(2, 2));
+};
+const fixMail = v => {
+  const [user, domain = ''] = v.toLowerCase().split('@'), d = !realMails.includes(domain) && mails.find(m => near(domain, m));
+  const fixed = d && v.slice(0, user.length) + '@' + d;
+  return fixed && !rules.email(fixed) ? fixed : '';
+};
+$('#email').addEventListener('input', () => $('#typo').textContent = '');
+$('#email').addEventListener('change', e => {
+  const fixed = fixMail(e.target.value.trim());
+  if (!fixed) return;
+  const b = document.createElement('button');
+  b.type = 'button'; b.textContent = fixed;
+  b.addEventListener('click', () => {
+    e.target.value = fixed; $('#typo').textContent = '';
+    check('email'); e.target.focus();
+  });
+  $('#typo').replaceChildren('你是不是要填 ', b, '？');
 });
 
 form.addEventListener('submit', async e => {
