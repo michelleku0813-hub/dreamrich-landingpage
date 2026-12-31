@@ -32,7 +32,6 @@ python3 -m http.server 8000
 把 `index.html` 和 `images/` 放到任何靜態主機就能用，可以放進官網，也可以掛在子網域。
 
 - **需求表**：寄到 Gmail，不會進官網後台。`<form>` 的 `action` 是一支 Google Apps Script，信會寄到部署它的 Google 帳號。改了 `gmail-form.gs` 之後，要貼回 script.google.com，再到「管理部署作業」發布新版本，網址才會維持不變。一般 Gmail 帳號一天約可寄 100 封。
-- **免費諮詢名額**：頁面開啟時讀取官網的顧問 API，只顯示當月名額。讀取失敗時不會顯示名額。
 - **顧問名單**：只放精選顧問，盡量一個專長一位，寫死在 `index.html`。新增時在對應的分組裡複製一個 `<li>`，改顧問 ID、姓名、專長、介紹和 LINE 預填訊息，需求表的選單會自動跟著更新。其他顧問寫好的介紹可以從 commit `985c7f4` 找回來。
 - **追蹤**：沒有放官網的 GTM，上線時請自行加上。頁面會推送 `cta_click` 和 `generate_lead` 兩個 dataLayer 事件。
 - **換網域**：請一起改 `canonical`、`og:url` 和 `og:image` 的網址。

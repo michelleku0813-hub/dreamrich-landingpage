@@ -4,7 +4,7 @@
   1. 表單送到下方 <form> 的 action，這是一支 Google Apps Script（原始碼在 gmail-form.gs），會把需求表寄到 Gmail，不會進官網後台。
   2. 官網的 GTM 沒有放進來，請自行貼上。頁面會推送 cta_click 和 generate_lead 兩個 dataLayer 事件。
   3. 換網域時，請一起改 canonical、og:url 和 og:image 的網址。
-  4. 免費諮詢名額在瀏覽器端讀取官網顧問 API，只有當月名額才會顯示。顧問名單本身是靜態的，增減顧問時要改 HTML。
+  4. 顧問名單是靜態的，增減顧問時要改 HTML。
 -->
 <html lang="zh-Hant-TW">
 <head>
@@ -112,8 +112,7 @@ section{padding-block:92px}
 .people img{width:96px;height:128px;object-fit:cover;border-radius:99px;background:#dfeaf5}
 .people h4{margin:0;font-size:20px;line-height:1.35;color:var(--blue)}
 .people p{font-size:16px;line-height:1.65;margin-top:4px}
-.people .name{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;font-weight:700}
-.people .free{font-size:14px;color:var(--red)}
+.people .name{font-weight:700}
 .people div>div{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:auto;padding-top:14px}
 .people .btn{min-height:44px;padding:6px 18px;font-size:16px}
 .people div a{font-size:15px;color:var(--soft);padding-block:8px}
@@ -314,11 +313,11 @@ footer a{color:inherit}
   <div class="teams pad">
     <h3>2026 年陪跑過的新創</h3>
     <table>
-      <thead><tr><th scope="col">團隊</th><th scope="col">討論的問題</th><th scope="col">顧問的建議</th></tr></thead>
+      <thead><tr><th scope="col">團隊類型</th><th scope="col">討論的問題</th><th scope="col">顧問的建議</th></tr></thead>
       <tbody>
-        <tr><td><a href="https://dreamrich.com.tw/news/239">鈳洛數位</a></td><td data-l="討論的問題">自走車、影像辨識、無人保全都在做，先推哪個？</td><td data-l="顧問的建議">劉正仁：先看各產品的損益、現金流和交付成本，再決定優先投入哪一個。</td></tr>
-        <tr><td><a href="https://dreamrich.com.tw/news/242">做頭路 Zotolu</a></td><td data-l="討論的問題">哪些數字才代表工程照片管理工具真的有人用？</td><td data-l="顧問的建議">林鼎閔：別停在下載數，要追蹤建立專案、上傳照片和持續使用的人。</td></tr>
-        <tr><td><a href="https://dreamrich.com.tw/news/243">夥搭啦 HODALA</a></td><td data-l="討論的問題">品牌與創作者的媒合平台，訂閱費怎麼收？</td><td data-l="顧問的建議">林鼎閔：先訂出開始收費的條件，再找經常需要創作者的商家測試。</td></tr>
+        <tr><td>智慧機器人與安防</td><td data-l="討論的問題">同時做好幾條產品線，先推哪個？</td><td data-l="顧問的建議">劉正仁：先看各產品的損益、現金流和交付成本，再決定優先投入哪一個。</td></tr>
+        <tr><td>工程管理工具</td><td data-l="討論的問題">哪些數字才代表真的有人用？</td><td data-l="顧問的建議">林鼎閔：別停在下載數，要追蹤建立專案和持續使用的人。</td></tr>
+        <tr><td>創作者媒合平台</td><td data-l="討論的問題">訂閱費怎麼收？</td><td data-l="顧問的建議">林鼎閔：先訂出開始收費的條件，再找經常需要創作者的商家測試。</td></tr>
       </tbody>
     </table>
     <p class="note" style="margin-top:14px">以上團隊來自新創導師陪跑輔導。</p>
@@ -329,7 +328,7 @@ footer a{color:inherit}
   <h2>你想解決哪件事？</h2>
   <p class="lead">依你的問題找顧問。按「找這位談」，需求表會自動選好顧問。</p>
   <div class="group">
-    <h3>資金</h3>
+    <h3>補助與資金</h3>
     <ul class="people">
       <li data-id="14" data-name="吳湞伊" data-line="您好，我想找吳湞伊顧問，了解 SBIR 等政府補助申請。我想討論的是">
         <img src="images/consultants/14.jpg" width="96" height="128" loading="lazy" alt="吳湞伊">
@@ -425,7 +424,7 @@ footer a{color:inherit}
 <section class="faq pad" id="faq">
   <h2>常見問題</h2>
   <div>
-    <details open><summary>費用怎麼算？</summary><p>依需求訂製報價。請先告訴我們題目、對象和想要的時間，我們確認內容後再報價。目前有免費諮詢名額的顧問，名單上會標出當月剩餘名額。</p></details>
+    <details open><summary>費用怎麼算？</summary><p>依需求訂製報價。請先告訴我們題目、對象和想要的時間，我們確認內容後再報價。</p></details>
     <details><summary>可以指定顧問嗎？</summary><p>可以。在需求表選顧問，或在顧問名單按「找這位談」，需求表會自動選好。不指定也可以，我們會依你的問題建議人選。</p></details>
     <details><summary>諮詢和陪跑差在哪？</summary><p>諮詢針對一個問題談。陪跑是同一位顧問持續追蹤，每次都會回頭檢查你帶回來的資料，再決定下一步。</p></details>
     <details><summary>談之前要準備什麼？</summary><p>準備三樣東西：一個具體問題、各產品的營收和成本數字、你目前的想法。</p></details>
@@ -489,7 +488,7 @@ footer a{color:inherit}
 </main>
 
 <footer class="pad">
-  <span>© 夢想智賦股份有限公司</span><span>台北市松山區民生東路三段135號3樓</span><a href="https://dreamrich.com.tw/">夢想智賦官網</a><a href="https://dreamrich.com.tw/terms">條款與政策</a>
+  <span>© 夢想智賦科技股份有限公司</span><span>台北市松山區民生東路三段135號3樓</span><a href="https://dreamrich.com.tw/">夢想智賦官網</a><a href="https://dreamrich.com.tw/terms">條款與政策</a>
 </footer>
 
 <div class="bar">
@@ -602,18 +601,6 @@ form.addEventListener('submit', async e => {
     btn.disabled = false; btn.textContent = '送出需求表';
   }
 });
-
-// 免費諮詢名額：官網把名額寫在顧問姓名裡，例如「劉正仁（12月免費諮詢剩3位）」
-fetch('https://api.dreamrich.com.tw/api/v1/consultant/getPaginate?page=1&limit=100').then(r => r.json()).then(({ data }) => {
-  const month = new Date().getMonth() + 1;
-  data.data.forEach(c => {
-    const m = c.name.match(/(\d+)月免費諮詢剩(\d+)位/), li = people.find(p => p.dataset.id == c.consultantId);
-    if (!li || !m || +m[1] !== month || !+m[2]) return;
-    const s = document.createElement('span');
-    s.className = 'free'; s.textContent = `${month} 月免費諮詢剩 ${m[2]} 位`;
-    li.querySelector('.name').append(s);
-  });
-}).catch(() => {});
 
 // 手機底部按鈕：看到表單時收起來
 new IntersectionObserver(([x]) => $('.bar').classList.toggle('off', x.isIntersecting)).observe($('#form'));
